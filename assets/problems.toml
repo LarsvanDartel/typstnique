@@ -372,7 +372,7 @@ source = "pi^(-s \\/ 2) Gamma(s / 2) zeta(s) = pi^(-(1 - s) \\/ 2) Gamma((1 - s)
 
 [[problem]]
 title = "Well-ordering Principle"
-source = "forall M (M subset upright(bold(N)) and M != emptyset => exists m_0 [ m_0 in M and forall n (n in M => m <= n)])"
+source = "forall M (M subset NN) and M != emptyset => exists m_0 [ m_0 in M and forall n (n in M => m <= n)])"
 
 [[problem]]
 title = "Asymptotic Formula for the Dirichlet Divisor Function"
