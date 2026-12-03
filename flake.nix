@@ -96,7 +96,10 @@
             pkgs.dart-sass # sass
             pkgs.pkg-config
           ];
-          buildInputs = [ pkgs.openssl ];
+          buildInputs = [
+            pkgs.openssl
+            pkgs.sqlite
+          ];
 
           # Drive the dual (server + wasm) build through cargo-leptos rather than
           # the default single `cargo build`.
@@ -153,13 +156,8 @@
                 rustfmt = rustfmtNightly;
               };
             };
-            # Nix formatting (RFC style). Pin the package to `pkgs.nixfmt`
-            # directly: `pkgs.nixfmt-rfc-style` is now a deprecated alias for it
-            # and pulling it in emits an evaluation warning.
-            nixfmt-rfc-style = {
-              enable = true;
-              package = pkgs.nixfmt;
-            };
+            # Nix formatting (RFC style).
+            nixfmt.enable = true;
             # Enforce the .editorconfig (skip lock files and the vendored JS).
             editorconfig-checker = {
               enable = true;
